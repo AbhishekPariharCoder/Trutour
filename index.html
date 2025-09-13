@@ -1,1 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrusTour Auth</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #031C30, #043B59, #0AB3C8);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      padding: 20px;
+    }
+
+    .site-heading {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 2rem;
+      text-align: center;
+      color: #1AE5E5;
+      text-shadow: 0 0 15px rgba(0,255,255,0.6);
+      letter-spacing: 1px;
+      animation: subtlePulse 3s ease-in-out infinite;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 2.5rem;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 32px rgba(0, 255, 255, 0.3);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0, 255, 255, 0.4);
+    }
+
+    h1 {
+      margin-bottom: 1.5rem;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #1AE5E5;
+      box-shadow: 0 0 0 3px rgba(26, 229, 229, 0.2);
+      transform: translateY(-2px);
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    button {
+      width: 100%;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0AB3C8, #1AE5E5);
+      color: #000;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(26, 229, 229, 0.4);
+      background: linear-gradient(135deg, #1AE5E5, #0AB3C8);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .toggle {
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: #1AE5E5;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .toggle:hover {
+      color: #ffffff;
+      text-shadow: 0 0 8px rgba(26, 229, 229, 0.8);
+    }
+
+    #authForm {
+      transition: opacity 0.4s ease;
+    }
+
+    @keyframes subtlePulse {
+      0%, 100% {
+        text-shadow: 0 0 15px rgba(0,255,255,0.6);
+      }
+      50% {
+        text-shadow: 0 0 25px rgba(0,255,255,0.9);
+      }
+    }
+
+    /* Mobile First Approach */
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+
+      .site-heading {
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .container {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+        max-width: 100%;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+      }
+
+      input {
+        padding: 0.875rem;
+        font-size: 16px; /* Prevents iOS zoom */
+        border-radius: 10px;
+      }
+
+      button {
+        padding: 0.875rem;
+        font-size: 1rem;
+        border-radius: 10px;
+      }
+
+      .toggle {
+        font-size: 0.875rem;
+        margin-top: 1.25rem;
+      }
+
+      /* Reduced animations on mobile */
+      .container:hover {
+        transform: translateY(-3px);
+      }
+
+      input:focus {
+        transform: translateY(-1px);
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+      }
+    }
+
+    /* Tablet */
+    @media (min-width: 481px) and (max-width: 768px) {
+      .site-heading {
+        font-size: 2.25rem;
+      }
+
+      .container {
+        padding: 2.25rem;
+        max-width: 400px;
+      }
+
+      h1 {
+        font-size: 1.625rem;
+      }
+    }
+
+    /* Desktop */
+    @media (min-width: 769px) {
+      body {
+        padding: 40px;
+      }
+
+      .site-heading {
+        font-size: 2.75rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .container {
+        padding: 3rem;
+        border-radius: 28px;
+      }
+
+      h1 {
+        font-size: 1.875rem;
+      }
+
+      input {
+        padding: 1.125rem;
+        font-size: 1.05rem;
+      }
+
+      button {
+        padding: 1.125rem;
+        font-size: 1.125rem;
+      }
+    }
+
+    /* Large Desktop */
+    @media (min-width: 1200px) {
+      .container {
+        max-width: 450px;
+        padding: 3.5rem;
+      }
+
+      .site-heading {
+        font-size: 3rem;
+      }
+    }
+
+    /* Landscape Mobile */
+    @media (max-height: 600px) and (orientation: landscape) {
+      body {
+        padding: 10px;
+      }
+
+      .site-heading {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .container {
+        padding: 1.5rem;
+        max-width: 90vw;
+      }
+
+      h1 {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+      }
+
+      .form-group {
+        margin-bottom: 0.75rem;
+      }
+
+      input, button {
+        padding: 0.75rem;
+      }
+
+      .toggle {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    /* Ultra-wide screens */
+    @media (min-width: 1920px) {
+      .container {
+        max-width: 500px;
+        padding: 4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Website Heading -->
+  <div class="site-heading">🌍 TruTour</div>
+
+  <div class="container" id="authBox">
+    <h1 id="formTitle">Login to TrusTour</h1>
+    <form id="authForm" onsubmit="redirectToSite(event)">
+      <div class="form-group">
+        <input type="email" placeholder="Email" required>
+      </div>
+      <div class="form-group">
+        <input type="password" placeholder="Password" required>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <p class="toggle" onclick="toggleForm()">Don't have an account? Sign Up</p>
+  </div>
+
+  <script>
+    let isLogin = true;
+
+    function toggleForm() {
+      const formTitle = document.getElementById("formTitle");
+      const authForm = document.getElementById("authForm");
+      const toggleText = document.querySelector(".toggle");
+
+      // Smooth transition effect
+      authForm.style.opacity = '0.3';
+      
+      setTimeout(() => {
+        if (isLogin) {
+          formTitle.innerText = "Create Account";
+          authForm.innerHTML = `
+            <div class="form-group">
+              <input type="text" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+              <input type="password" placeholder="Password" required>
+            </div>
+            <button type="submit">Sign Up</button>
+          `;
+          authForm.setAttribute("onsubmit", "redirectToSite(event)");
+          toggleText.innerText = "Already have an account? Login";
+        } else {
+          formTitle.innerText = "Login to TrusTour";
+          authForm.innerHTML = `
+            <div class="form-group">
+              <input type="email" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+              <input type="password" placeholder="Password" required>
+            </div>
+            <button type="submit">Login</button>
+          `;
+          authForm.setAttribute("onsubmit", "redirectToSite(event)");
+          toggleText.innerText = "Don't have an account? Sign Up";
+        }
+        
+        authForm.style.opacity = '1';
+        isLogin = !isLogin;
+      }, 200);
+    }
+
+    // Redirect function
+    function redirectToSite(e) {
+      e.preventDefault();
+      // Add loading effect
+      const button = e.target.querySelector('button');
+      const originalText = button.textContent;
+      button.textContent = 'Redirecting...';
+      button.style.opacity = '0.8';
+      
+      setTimeout(() => {
+        window.location.href = "https://trutour-safe-travel.lovable.app/";
+      }, 1000);
+    }
+
+    // Add some interactive effects
+    document.addEventListener('DOMContentLoaded', function() {
+      // Smooth entrance animation
+      const container = document.querySelector('.container');
+      const heading = document.querySelector('.site-heading');
+      
+      container.style.opacity = '0';
+      container.style.transform = 'translateY(30px)';
+      heading.style.opacity = '0';
+      heading.style.transform = 'translateY(-20px)';
+      
+      setTimeout(() => {
+        heading.style.transition = 'all 0.8s ease';
+        heading.style.opacity = '1';
+        heading.style.transform = 'translateY(0)';
+      }, 200);
+      
+      setTimeout(() => {
+        container.style.transition = 'all 0.8s ease';
+        container.style.opacity = '1';
+        container.style.transform = 'translateY(0)';
+      }, 400);
+    });
+
+    function setupPasswordValidation() {
+      const passwordInput = document.getElementById('passwordInput');
+      const submitBtn = document.getElementById('submitBtn');
+      
+      if (!passwordInput) return;
+      
+      passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        validatePassword(password);
+      });
+    }
+
+    function validatePassword(password) {
+      const constraints = {
+        length: password.length >= 8,
+        uppercase: /[A-Z]/.test(password),
+        lowercase: /[a-z]/.test(password),
+        number: /\d/.test(password),
+        special: /[@$!%*?&]/.test(password)
+      };
+
+      let validCount = 0;
+      
+      // Update each constraint
+      Object.keys(constraints).forEach(key => {
+        const element = document.getElementById(key);
+        const isValid = constraints[key];
+        
+        if (element) {
+          if (isValid) {
+            element.classList.remove('invalid');
+            element.classList.add('valid');
+            element.querySelector('.constraint-icon').textContent = '✓';
+            validCount++;
+          } else {
+            element.classList.remove('valid');
+            element.classList.add('invalid');
+            element.querySelector('.constraint-icon').textContent = '✕';
+          }
+        }
+      });
+
+      // Update password strength bar
+      updatePasswordStrength(validCount);
+      
+      // Enable/disable submit button
+      const submitBtn = document.getElementById('submitBtn');
+      if (submitBtn) {
+        if (validCount === 5) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          submitBtn.style.cursor = 'pointer';
+        } else {
+          submitBtn.disabled = true;
+          submitBtn.style.opacity = '0.6';
+          submitBtn.style.cursor = 'not-allowed';
+        }
+      }
+    }
+
+    function updatePasswordStrength(validCount) {
+      const strengthBar = document.getElementById('strengthBar');
+      if (!strengthBar) return;
+
+      // Remove all strength classes
+      strengthBar.className = 'strength-bar';
+      
+      // Add appropriate strength class
+      if (validCount >= 1 && validCount <= 2) {
+        strengthBar.classList.add('strength-weak');
+      } else if (validCount >= 3 && validCount <= 4) {
+        strengthBar.classList.add('strength-fair');
+      } else if (validCount === 4) {
+        strengthBar.classList.add('strength-good');
+      } else if (validCount === 5) {
+        strengthBar.classList.add('strength-strong');
+      }
+    }
+  </script>
+
+</body>
+</html>
